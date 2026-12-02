@@ -67,6 +67,11 @@
 - title: Teaching Experience
   type: time_table
   contents:
+    - title: Lecturer
+      institution: University of Southern California, Marshall School of Business
+      year: Fall 2026
+      description:
+        - BUAD 425 – Introduction to Business Analytics
     - title: Graduate Teaching Assistant
       institution: "<a href='https://www.yonsei.ac.kr/en_sc/index.jsp'>Yonsei University </a>, Seoul, South Korea"
       year: Mar 2022 – Dec 2022
