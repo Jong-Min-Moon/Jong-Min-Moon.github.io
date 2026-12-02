@@ -46,13 +46,23 @@
 - title: Services
   type: time_table
   contents:
-    - title: Peer Reviewer
-      year: Oct 2025 – Jan 2026
-      institution: Twenty-Ninth Annual Conference on Artificial Intelligence and Statistics (AISTATS)
     - title: Research Mentor
       year: May 2025 – Aug 2025
       institution: USC JumpStart Program
       description: "Mentored Hein Win (undergraduate student at Calstate Polytechnique Pomona) on time series analysis"
+
+- title: Peer Review
+  type: time_table
+  contents:
+    - title: Conferences
+      items:
+        - International Conference on Artificial Intelligence and Statistics (AISTATS 2027)
+        - Conference on Neural Information Processing Systems (NeurIPS 2026)
+        - Twenty-Ninth Annual Conference on Artificial Intelligence and Statistics (AISTATS 2026), Oct 2025 – Jan 2026
+    - title: Journals
+      items:
+        - "*Econometric Theory*"
+        - "*Statistica Sinica*"
 
 - title: Teaching Experience
   type: time_table
