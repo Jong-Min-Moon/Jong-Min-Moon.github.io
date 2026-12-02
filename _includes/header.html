@@ -38,23 +38,11 @@
       <div class="collapse navbar-collapse text-right" id="navbarNav">
         <ul class="navbar-nav ml-auto flex-nowrap">
 
-          {%- for page in site.pages -%}
-          {% if page.permalink == '/' %}
-          {% assign about_title = page.title %}
-          {% endif %}
-          {% endfor %}
-
-          <!-- About -->
-          <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/' | relative_url }}">{{ about_title }}
-              {%- if page.permalink == '/' -%}
-              <span class="sr-only">(current)</span>
-              {%- endif -%}
-            </a>
-          </li>
-          <!-- Other pages -->
           {%- assign sorted_pages = site.pages | sort: "nav_order" -%}
           {%- for p in sorted_pages -%}
+          {%- if p.url == '/' and page.url == '/' -%}
+          {%- continue -%}
+          {%- endif -%}
           {%- if p.nav and p.autogen == nil -%}
           {%- if p.dropdown %}
           <li class="nav-item dropdown {% if page.title == p.title %}active{% endif %}">

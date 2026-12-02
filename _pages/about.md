@@ -2,6 +2,8 @@
 layout: about
 title: About
 permalink: /
+nav: true
+nav_order: 0
 
 cv: CV.pdf
 google_scholar: https://scholar.google.com/citations?hl=en&user=ZYoKWAgAAAAJ
