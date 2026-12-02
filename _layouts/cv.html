@@ -1,87 +1,56 @@
 ---
 layout: default
 ---
-<!-- _layouts/cv.html -->
-{% unless site.data.resume %}
-<div class="post">
+{% assign general_info = site.data.cv | where: 'title', 'General Information' | first %}
+{% assign full_name = general_info.contents | where: 'name', 'Full Name' | first %}
+{% capture site_name %}{{ site.first_name }} {% if site.middle_name %}{{ site.middle_name }} {% endif %}{{ site.last_name }}{% endcapture %}
+{% assign cv_name = site.data.resume.basics.name | default: full_name.value | default: site_name | strip %}
+{% assign cv_email = site.data.resume.basics.email | default: site.email %}
 
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }} {% if page.cv_pdf %}<a href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url}}" target="_blank" rel="noopener noreferrer" class="float-right"><i class="fas fa-file-pdf"></i></a>{% endif %}</h1>
-      {% if page.description %}<p class="post-description">{{ page.description }}</p>{% endif %}
-  </header>
-
-  <h4>Table of contents</h4>
-  <ul class="timeline">
-  {% for entry in site.data.cv %}
-    <li><a href="#{{ entry.title }}"><span class="badge-toc">{{ entry.title }}</span></a></li>
-  {% endfor %}
-  </ul>
-
-  <article>
-    <div class="cv">
-      {% for entry in site.data.cv %}
-        <a class="anchor" id="{{ entry.title }}"></a>
-        <div class="card mt-3 p-3">
-          <h3 class="card-title font-weight-medium">{{ entry.title }}</h3>
-          <div>
-          {% if entry.type == "list" %}
-            {% include cv/list.html %}
-          {% elsif entry.type == "map" %}
-            {% include cv/map.html %}
-          {% elsif entry.type == "nested_list" %}
-            {% include cv/nested_list.html %}
-          {% elsif entry.type == "time_table" %}
-            {% include cv/time_table.html %}
-          {% elsif entry.type == "list_groups" %}
-            {% include cv/list_groups.html %}
+<div class="cv-page">
+  <div class="cv-page__tools">
+    <details class="cv-page__contents">
+      <summary>Jump to a section</summary>
+      <nav aria-label="CV sections">
+        <ul>
+          {% if site.data.resume %}
+            {% for data in site.data.resume %}
+              {% if site.jsonresume and site.jsonresume.size > 0 %}
+                {% unless site.jsonresume contains data[0] %}{% continue %}{% endunless %}
+              {% endif %}
+              {% if data[0] == "meta" or data[1].size == 0 %}{% continue %}{% endif %}
+              <li><a href="#{{ data[0] | escape }}">{{ data[0] | capitalize }}</a></li>
+            {% endfor %}
           {% else %}
-            {{ entry.contents }}
+            {% for entry in site.data.cv %}
+              <li><a href="#{{ entry.title | uri_escape }}">{{ entry.title }}</a></li>
+            {% endfor %}
           {% endif %}
-          </div>
-        </div>
-      {% endfor %}
-      </div>
-  </article>
-
-</div>
-{% else %}
-<div class="post">
-
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }} {% if page.cv_pdf %}<a href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url}}" target="_blank" rel="noopener noreferrer" class="float-right"><i class="fas fa-file-pdf"></i></a>{% endif %}</h1>
-    {% if page.description %}<p class="post-description">{{ page.description }}</p>{% endif %}
-  </header>
-
-  <h4>Table of contents</h4>
-  <ul class="timeline">
-  {% for entry in site.data.resume %}
-    {% if site.jsonresume and site.jsonresume.size > 0 %}
-      {% unless site.jsonresume contains entry[0] %}
-        {% continue %}
-      {% endunless %}
+        </ul>
+      </nav>
+    </details>
+    {% if page.cv_pdf %}
+      <a class="cv-page__pdf" href="{{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}" target="_blank" rel="noopener noreferrer">Download PDF</a>
     {% endif %}
-    {% if entry[0] == "meta" or entry[1].size == 0 %}
-      {% continue %}
-    {% endif %}
-    <li><a href="#{{ entry[0] }}"><span class="badge-toc">{{ entry[0] | capitalize }}</span></a></li>
-  {% endfor %}
-  </ul>
+  </div>
 
-  <article>
-    <div class="cv">
+  <article class="cv-document{% if site.data.resume %} cv-resume{% endif %}" aria-labelledby="cv-name">
+    <header class="cv-document__header">
+      <h1 id="cv-name">{{ cv_name | escape }}</h1>
+      {% if cv_email %}
+        <p><a href="mailto:{{ cv_email | escape }}">{{ cv_email | escape }}</a></p>
+      {% endif %}
+      {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+    </header>
+
+    {% if site.data.resume %}
       {% for data in site.data.resume %}
         {% if site.jsonresume and site.jsonresume.size > 0 %}
-          {% unless site.jsonresume contains data[0] %}
-            {% continue %}
-          {% endunless %}
+          {% unless site.jsonresume contains data[0] %}{% continue %}{% endunless %}
         {% endif %}
-        {% if data[0] == "meta" or data[1].size == 0 %}
-          {% continue %}
-        {% endif %}
-        <a class="anchor" id="{{ data[0] }}"></a>
-        <div class="card mt-3 p-3">
-          <h3 class="card-title font-weight-medium">{{ data[0] | capitalize }}</h3>
-          <div>
+        {% if data[0] == "meta" or data[1].size == 0 %}{% continue %}{% endif %}
+        <section class="cv-section" id="{{ data[0] | escape }}">
+          <h2>{{ data[0] | capitalize }}</h2>
           {% case data[0] %}
             {% when "basics" %}
               {% include resume/basics.html %}
@@ -105,14 +74,29 @@ layout: default
               {% include resume/interests.html %}
             {% when "certificates" %}
               {% include resume/certificates.html %}
-            {% else %}
-
           {% endcase %}
-          </div>
-        </div>
+        </section>
       {% endfor %}
-      </div>
+    {% else %}
+      {% for entry in site.data.cv %}
+        <section class="cv-section" id="{{ entry.title | escape }}">
+          <h2>{{ entry.title }}</h2>
+          {% case entry.type %}
+            {% when "list" %}
+              {% include cv/list.html %}
+            {% when "map" %}
+              {% include cv/map.html %}
+            {% when "nested_list" %}
+              {% include cv/nested_list.html %}
+            {% when "time_table" %}
+              {% include cv/time_table.html %}
+            {% when "list_groups" %}
+              {% include cv/list_groups.html %}
+            {% else %}
+              {{ entry.contents }}
+          {% endcase %}
+        </section>
+      {% endfor %}
+    {% endif %}
   </article>
-
 </div>
-{% endunless %}

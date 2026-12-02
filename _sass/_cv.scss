@@ -1,215 +1,294 @@
-/*****************************
- * CV shared styles
- *****************************/
+.cv-page {
+  margin-block: -0.75rem 2rem;
+  font-family: "Times New Roman", Times, "Liberation Serif", serif;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 
-div.container-link-button {
-  margin-right: 0.5rem;
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.12em;
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 3px;
+  }
 }
 
-table.table-cv {
-  background-color: transparent !important;
-}
-
-a.btncv {
-  color: var(--global-text-color) !important;
-  border: 1px solid var(--global-text-color) !important;
-  border-radius: 0.125rem;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  padding-top: 0.25rem;
-  padding-bottom: 0.25rem;
-  text-decoration: none;
-  font-weight: 400;
-  font-size: .7rem;
-  text-align: center;
-  vertical-align: middle;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-a.btncv:hover {
-  color: var(--global-theme-color) !important;
-  border-color: var(--global-theme-color) !important;
-  text-decoration: none !important;
-}
-
-/*****************************
- * CV TIME_TABLE styles
- *****************************/
-
-p.location {
-  font-size: 0.7rem;
-  white-space: nowrap;
-}
-
-i.iconlocation {
-  color: var(--global-theme-color);
-  font-size: 0.8rem;
-}
-
-i.iconinstitution {
-  color: var(--global-theme-color);
-  font-size: 0.95rem;
-  margin-right: 0.3rem;
-}
-
-i.icondepartment {
-  color: var(--global-theme-color);
-  font-size: 0.8rem;
-  margin-right: 0.3rem;
-}
-
-table.institution {
-  margin-bottom: 1rem;
-}
-
-td.department {
-  font-size: 0.8rem;
-}
-
-div.container-links {
+.cv-page__tools {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  margin-top: 1rem;
-  margin-bottom: 0.5rem;
-}
-
-/*****************************
- * CV MAP styles
- *****************************/
-
-div.container-pdf {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-}
-
-/*****************************
- * CV LIST_GROUPS styles
- *****************************/
-
-div.list-groups {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  flex-direction: row;
-  align-content: center;
-}
-
-div.list-group {
-  display: flex;
-  flex-wrap: wrap;
-  flex-direction: column;
   align-items: flex-start;
-  margin-bottom: 2rem;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  margin: 0 0.125rem 0.75rem;
+  font-size: 0.9375rem;
 }
 
-td.list-group-category {
-  color: var(--global-theme-color);
-  margin-bottom: 0.5rem;
+.cv-page__contents {
+  flex: 1;
+  min-width: 0;
+
+  summary {
+    width: fit-content;
+    cursor: pointer;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
 }
 
-td.list-group-category-icon {
-  font-size: 0.8rem;
-  color: var(--global-theme-color);
-  width: 1.4rem;
-  padding-right: 0.4rem;
+.cv-page__pdf {
+  flex-shrink: 0;
 }
 
-td.list-group-name {
-  font-size: 0.8rem;
+.cv-document {
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid var(--global-divider-color);
+  background-color: var(--global-card-bg-color);
+  font-size: 1.0625rem;
+
+  p {
+    margin: 0;
+  }
 }
 
-td.list-group-level {
-  font-size: 0.8rem;
-  padding-left: 0.5rem;
-}
-
-td.list-group-school {
-  font-size: 0.7rem;
-  padding-left: 0.5rem;
+.cv-document__header {
+  margin-bottom: 1.75rem;
   text-align: center;
+
+  h1 {
+    margin: 0 0 0.45rem;
+    font-size: clamp(2rem, 6vw, 2.625rem);
+    font-weight: 700;
+    line-height: 1.08;
+  }
 }
 
-p.list-group-time {
-  font-size: 0.7rem;
-  padding-left: 0.5rem;
+.cv-section {
+  scroll-margin-top: 72px;
+
+  & + & {
+    margin-top: 1.45rem;
+  }
+
+  h2 {
+    margin: 0 0 0.65rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid var(--global-text-color-light);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+  }
 }
 
-td.list-group-link {
-  padding-left: 0.5rem;
-}
-
-/*****************************
- * CV TOC styles
- *****************************/
-
-a.anchor {
-  display: block;
-  position: relative;
-  top: -50px;
-  visibility: hidden;
-}
-
-ul.timeline {
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-}
-
-ul.timeline li {
-  position: relative;
-  min-height: 2.2rem;
-  color: var(--global-text-color);
-  list-style-position: inside;
-}
-
-span.badge-toc {
-  color: var(--global-bg-color);
-  background-color: var(--global-theme-color);
-  border-radius: 0.125rem;
-  padding: 0.125rem 0.5rem 0.125rem 0.5rem;
-  font-weight: 700 !important;
-  display: inline-block;
-  inline-size: fit-content;
-}
-
-ul.timeline li::before {
-  content: "";
-  min-height: 2.5rem;
-  width: 1px;
-  background: var(--global-text-color);
+.cv-entries,
+.cv-citations,
+.cv-entry__links {
   margin: 0;
   padding: 0;
-  position: absolute;
-  left: 2px;
-  top: -0.5rem;
+  list-style: none;
 }
 
-/*ul.timeline::before {
-     content: "●";
-     font-size: 1em;
-     display: inline-block;
-     margin: 0;
-     padding: 0;
-     position: relative;
-     left: -2px;
-     top: 0.4rem;
-     color: var(--global-text-color);
+.cv-entry {
+  display: grid;
+  gap: 0.2rem 1.25rem;
+  align-items: baseline;
+
+  & + & {
+    margin-top: 0.8rem;
+  }
 }
- ul.timeline::after {
-     content: "●";
-     font-size: 1em;
-     display: inline-block;
-     margin: 0;
-     padding: 0;
-     position: relative;
-     left: -2px;
-     top: -1rem;
-     color: var(--global-text-color);
+
+.cv-entry__heading:empty {
+  display: none;
 }
-*/
+
+.cv-entry__title {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: inherit;
+}
+
+.cv-entry__institution {
+  font-style: italic;
+}
+
+.cv-entry__date {
+  font-size: 0.9375em;
+  font-variant-numeric: tabular-nums;
+
+  span {
+    display: block;
+  }
+}
+
+.cv-bullets {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+  list-style: disc;
+
+  ul {
+    margin-block: 0.15rem 0.25rem;
+    padding-inline-start: 1.2rem;
+    list-style: circle;
+  }
+
+  li + li {
+    margin-top: 0.15rem;
+  }
+}
+
+.cv-entry__details > * + *,
+.cv-entry__links {
+  margin-top: 0.3rem;
+}
+
+.cv-entry__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.85rem;
+}
+
+.cv-citations {
+  > li {
+    padding-inline-start: 1.2rem;
+
+    > p {
+      text-indent: -1.2rem;
+    }
+  }
+
+  > li + li {
+    margin-top: 0.6rem;
+  }
+
+  .cv-bullets {
+    margin-top: 0.15rem;
+  }
+}
+
+.cv-facts {
+  margin: 0;
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.05rem 0.75rem;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+@media (min-width: 576px) {
+  .cv-entry {
+    grid-template-columns: minmax(0, 1fr) fit-content(35%);
+  }
+
+  .cv-entry__date {
+    text-align: right;
+  }
+
+  .cv-entry__details {
+    grid-column: 1 / -1;
+  }
+
+  .cv-entry__heading:empty + .cv-entry__date {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .cv-entry__heading:empty ~ .cv-entry__details {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .cv-document {
+    padding: 1.35rem 0.125rem 0;
+    border-inline: 0;
+    border-bottom: 0;
+    background-color: transparent;
+    font-size: 1rem;
+  }
+
+  .cv-document__header {
+    margin-bottom: 1.35rem;
+  }
+}
+
+// JSON Resume entries retain their existing markup inside the document.
+.cv-resume {
+  .list-group-item {
+    padding: 0 0 0.65rem;
+    border: 0;
+    background: transparent;
+    font-weight: 400;
+  }
+
+  table,
+  table td {
+    color: inherit;
+    background: transparent;
+    font-size: inherit;
+  }
+
+  .list-group-item .row {
+    display: grid;
+    gap: 0.2rem 1.25rem;
+    margin: 0;
+
+    > div {
+      max-width: none;
+      width: auto !important;
+      padding: 0;
+      text-align: start !important;
+    }
+
+    @media (min-width: 576px) {
+      grid-template-columns: minmax(0, 1fr) auto;
+
+      > div:first-child {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: end !important;
+
+        table {
+          margin-inline-start: auto;
+        }
+      }
+    }
+  }
+
+  h6 {
+    margin: 0 0 0.15rem !important;
+    line-height: inherit;
+  }
+
+  .badge {
+    padding: 0;
+    color: inherit !important;
+    background: transparent !important;
+    box-shadow: none;
+    font-family: inherit;
+    font-size: 0.9375em;
+  }
+}

@@ -1,27 +1,20 @@
-<table class="table table-cv table-sm table-borderless table-responsive">
-    {% for content in entry.contents %}
-      <tr>
-        <td class="p-1 pr-2 font-weight-bold"><b>{{ content.name }}</b></td>
-        {% if content.value %}
-        <td class="p-1 pl-2 font-weight-light text">{{ content.value }}</td>
-        {% endif %}
+<dl class="cv-facts">
+  {% for content in entry.contents %}
+    {% if entry.title == general_info.title and content.name == full_name.name %}{% continue %}{% endif %}
+    <div>
+      <dt>{{ content.name }}</dt>
+      <dd>
+        {{ content.value }}
         {% if content.links %}
-        <td class="p-1 pl-2 font-weight-light text">
-          <div class="container-pdf">
-          {% for item in content.links %}
+          <ul class="cv-entry__links">
+            {% for item in content.links %}
               {% if item.link %}
-                <div class="container-link-button">
-                  {% if item.name %}
-                    <a href="{{ item.link }}" target="_blank" class="btncv z-depth-0">{{ item.name}}</a>
-                  {% else %}
-                    <a href="{{ item.link }}" target="_blank" class="btncv z-depth-0">doc</a>
-                  {% endif %}
-                </div>
+                <li><a href="{{ item.link }}" target="_blank" rel="noopener noreferrer">{{ item.name | default: 'Document' }}</a></li>
               {% endif %}
-          {% endfor %}
-          </div>
-        </td>
+            {% endfor %}
+          </ul>
         {% endif %}
-      </tr>
-    {% endfor %}
-</table>
+      </dd>
+    </div>
+  {% endfor %}
+</dl>

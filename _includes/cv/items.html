@@ -1,0 +1,16 @@
+<ul class="cv-bullets">
+  {% for item in include.items %}
+    <li>
+      {% if item.contents %}
+        {{ item.title | markdownify }}
+        <ul>
+          {% for subitem in item.contents %}
+            <li>{{ subitem | markdownify }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        {{ item | markdownify }}
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

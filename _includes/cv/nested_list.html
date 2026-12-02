@@ -1,14 +1,10 @@
-<ul class="card-text font-weight-light list-group list-group-flush">
-    {% for content in entry.contents %}
-      <li class="list-group-item">
-      <h6>{{ content.title }}</h6>
+<ul class="cv-citations" role="list">
+  {% for content in entry.contents %}
+    <li>
+      {{ content.title | markdownify }}
       {% if content.items %}
-        <ul class="subitems">
-          {% for subitem in content.items %}
-            <li><span class="subitem">{{ subitem }}</span></li>
-          {% endfor %}
-        </ul>
+        {% include cv/items.html items=content.items %}
       {% endif %}
-      </li>
-    {% endfor %}
+    </li>
+  {% endfor %}
 </ul>
