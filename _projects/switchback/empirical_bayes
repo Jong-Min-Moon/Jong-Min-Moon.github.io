@@ -1,0 +1,82 @@
+# Switchback Design Literature
+
+Post experiment, a quantity we call the global average treatment effect (GATE) is commonly estimated.
+
+(Bojinov et al. (2023), Hu and Wager (2022) among others) has studied the design problem concerning the  carryover effects, which is
+
+# Empirical Bayes Switchback Design
+
+Data-Driven Switchback Experiments:
+Theoretical Tradeoffs and Empirical Bayes Designs
+Ruoxuan XiongDepartment of Quantitative Theory and Methods, Emory University, ruoxuan.xiong@emory.eduAlex ChinMotif Analytics, alexchin12@gmail.comSean J. TaylorMotif Analytics, seanjtaylor@gmail.com
+
+
+The **Empirical Bayes switchback design** framework leverages historical data to account for carryover effects, periodicity, correlated outcomes, and simultaneous interventions when selecting an experimental design for a new intervention.
+
+> [!NOTE]
+> **Core Objective:** Choose a design that minimizes the Mean Squared Error ($\text{MSE}$) of the Global Average Treatment Effect ($\text{GATE}$) estimator by synthesizing past experiment histories into an empirical prior distribution.
+
+---
+
+## 4-Phase Implementation Workflow
+
+```mermaid
+graph TD
+    A["Phase 1: Model Data-Generating Process"] --> B["Phase 2: Estimate Prior Distribution of CECs"]
+    B --> C["Phase 3: Run Synthetic Experiments & Simulation"]
+    C --> D["Phase 4: Select Optimal Minimum-MSE Design"]
+```
+
+---
+
+### Phase 1: Analyze Historical Data & Model the Data-Generating Process
+
+The decision maker uses historical control data to estimate event densities and analyze periodic demand and supply patterns.
+
+* **Objective:** Model baseline variability, diurnal/weekly periodicity, and measurement error heteroscedasticity.
+* **Ride-Sharing Case Study:** 
+  * Estimated event density, mean control outcomes, and measurement error variance for every minute of a 7-day week.
+  * Identified significant behavioral changes and heteroscedasticity driven by the time of day and day of the week.
+* **Output:** Estimates used as inputs to balance periodicity across experimental design buckets.
+
+---
+
+### Phase 2: Estimate Empirical Distribution of Cumulative Effect Curves (CECs)
+
+Because the exact Cumulative Effect Curve ($\text{CEC}$) of a new intervention is unknown *ex-ante*, the empirical distribution of $\text{CECs}$ from prior experiments serves as a data-driven prior.
+
+* **Objective:** Construct a realistic prior distribution over temporal treatment dynamics and carryover persistence.
+* **Methodology:**
+  1. Estimated $\text{CEC}$ vectors from **890 distinct experiment-market pairs**.
+  2. Calculated outcome differences between treated and control intervals independently for every minute elapsed since the switch.
+  3. Smoothed raw estimates by fitting **natural cubic splines** to stabilize variance.
+* **Output:** An empirical prior distribution over candidate $\text{CECs}$.
+
+---
+
+### Phase 3: Run Synthetic Experiments on Historical Data
+
+Candidate switchback designs are evaluated via Monte Carlo simulations on historical control data, ensuring that real-world temporal correlations and structural factors affecting $\text{MSE}$ are preserved.
+
+* **Candidate Design Configurations:**
+  * **6 Design Types:** Fixed duration, balanced fixed duration, change-of-measure, balanced change-of-measure, Poisson duration, and balanced Poisson duration.
+  * **Average Interval Lengths:** $28$, $56$, and $112$ minutes.
+* **Simulation Procedure:**
+  1. Randomly draw a $\text{CEC}$ from the Phase 2 empirical distribution.
+  2. Superimpose the sampled $\text{CEC}$ onto a randomly drawn two-week block of historical control data.
+  3. Apply the **Horvitz-Thompson estimator** to calculate the estimation error for the Global Average Treatment Effect ($\text{GATE}$).
+
+---
+
+### Phase 4: Select the Optimal (Minimum-MSE) Design
+
+After evaluating candidate designs across hundreds of synthetic experiment iterations, the switchback design that yields the lowest $\text{MSE}$ is chosen as the Empirical Bayes design.
+
+* **Case Study Results:**
+  * **Selected Optimal Design:** Balanced Poisson duration switchback with an average interval length of **112 minutes**.
+  * **Efficiency Gain:** Reduced $\text{MSE}$ by **33%** compared to the platform's status quo design.
+
+---
+
+> [!TIP]
+> **Summary:** By integrating historical control data with an empirical prior on treatment carryover ($\text{CECs}$), the Empirical Bayes approach directly optimizes the design's bias-variance trade-off without assuming restrictive parametric forms.

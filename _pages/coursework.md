@@ -21,20 +21,20 @@ horizontal: true
   </div>
 {%- endif -%}
 
-{%- assign sorted_coursework = site.coursework | sort: "importance" -%}
+{%- assign sorted_coursework = site.projects | where_exp: "item", "item.category contains 'coursework' or item.category == 'coursework' or item.course_number != nil" | sort: "importance" -%}
 <!-- Generate cards for each coursework -->
 {% if page.horizontal -%}
 <div class="container">
   <div class="row row-cols-1">
   {%- for project in sorted_coursework -%}
-    {% include coursework_horizontal.html %}
+    {% include projects_horizontal.html %}
   {%- endfor %}
   </div>
 </div>
 {%- else -%}
 <div class="grid">
   {%- for project in sorted_coursework -%}
-    {% include coursework.html %}
+    {% include projects.html %}
   {%- endfor %}
 </div>
 {%- endif -%}

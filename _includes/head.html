@@ -8,8 +8,10 @@
     integrity="{{ site.mdb.integrity.css }}" crossorigin="anonymous" />
 
 <!-- Bootstrap Table -->
-<link defer rel="stylesheet"
+{% if asset_features.bootstrap_table %}
+<link rel="stylesheet"
     href="https://unpkg.com/bootstrap-table@{{ site.bootstrap-table.version }}/dist/bootstrap-table.min.css">
+{% endif %}
 
 <!-- Fonts & Icons -->
 <link rel="stylesheet"
@@ -22,9 +24,11 @@
     href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons">
 
 <!-- Code Syntax Highlighting -->
+{% if asset_features.highlight %}
 <link rel="stylesheet"
     href="https://cdn.jsdelivr.net/gh/jwarby/jekyll-pygments-themes@master/{{ site.highlight_theme_light | append: '.css' }}"
     media="" id="highlight_theme_light" />
+{% endif %}
 
 {% if page.toc and page.toc.sidebar %}
 <!-- Sidebar Table of Contents -->
@@ -42,10 +46,12 @@
 
     <!-- Dark Mode -->
     {% if site.enable_darkmode %}
+    {% if asset_features.highlight %}
     <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/jwarby/jekyll-pygments-themes@master/{{ site.highlight_theme_dark | append: '.css' }}"
         media="none" id="highlight_theme_dark" />
+    {% endif %}
 
-    <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/theme.js' | relative_url }}?v=2"></script>
     <script src="{{ '/assets/js/dark_mode.js' | relative_url }}"></script>
     {% endif %}

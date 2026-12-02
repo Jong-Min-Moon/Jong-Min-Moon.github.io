@@ -5,7 +5,7 @@
   </script>
 {%- endif %}
 
-{%- if site.enable_medium_zoom %}
+{%- if site.enable_medium_zoom and asset_features.zoom %}
   <!-- Medium Zoom JS -->
   <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@{{ site.medium_zoom.version }}/dist/medium-zoom.min.js" integrity="{{ site.medium_zoom.integrity }}" crossorigin="anonymous"></script>
   <script defer src="{{ '/assets/js/zoom.js' | relative_url }}"></script>
@@ -17,9 +17,15 @@
 {% endif %}
 
   <!-- Bootstrap Table -->
+{%- if asset_features.bootstrap_table %}
   <script defer src="https://unpkg.com/bootstrap-table@{{ site.bootstrap-table.version }}/dist/bootstrap-table.min.js"></script>
+{%- endif %}
 
   <!-- Load Common JS -->
+{%- if asset_features.tables %}
   <script src="{{ '/assets/js/no_defer.js' | relative_url }}"></script>
+{%- endif %}
   <script defer src="{{ '/assets/js/common.js' | relative_url }}"></script>
+{%- if asset_features.copy_code %}
   <script defer src="{{ '/assets/js/copy_code.js' | relative_url }}" type="text/javascript"></script>
+{%- endif %}
