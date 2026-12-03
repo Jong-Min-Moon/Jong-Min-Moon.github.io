@@ -14,6 +14,17 @@
     }
   }
 
+  a.cv-scholar-link,
+  .cv-citations a {
+    color: var(--global-hover-color);
+    font-weight: 400;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--global-text-color);
+    }
+  }
+
   a:focus-visible,
   summary:focus-visible {
     outline: 2px solid var(--global-theme-color);

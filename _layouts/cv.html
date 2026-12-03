@@ -40,6 +40,9 @@ layout: default
       {% if cv_email %}
         <p><a href="mailto:{{ cv_email | escape }}">{{ cv_email | escape }}</a></p>
       {% endif %}
+      {% if site.scholar_userid %}
+        <p><a class="cv-scholar-link" href="https://scholar.google.com/citations?user={{ site.scholar_userid | uri_escape }}">Google Scholar</a></p>
+      {% endif %}
       {% if page.description %}<p>{{ page.description }}</p>{% endif %}
     </header>
 
