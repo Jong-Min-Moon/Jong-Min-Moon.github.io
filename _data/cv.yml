@@ -1,11 +1,3 @@
-- title: General Information
-  type: map
-  contents:
-    - name: Full Name
-      value: Jongmin Mun
-    - name: Languages
-      value: English, Korean, Japanese
-
 - title: Education
   type: time_table
   contents:
@@ -132,3 +124,8 @@
         Mun, J., and Jang, J. H. (2026).
         [Hybrid Partial Least Squares Regression with Multiple Functional and Scalar Predictors](https://arxiv.org/abs/2601.16364).
         arXiv:2601.16364.
+
+- title: Languages
+  type: list
+  contents:
+    - English, Korean, Japanese
